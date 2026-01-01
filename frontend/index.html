@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlgoViz - Modern Algorithm Visualizer</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- D3.js -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar / Controls -->
+    <aside class="sidebar glass-panel">
+      <header>
+        <h1>AlgoViz</h1>
+        <p>Interactive Graph Algorithms</p>
+      </header>
+
+      <div class="control-group">
+        <label for="graphInput">Graph JSON</label>
+        <textarea id="graphInput" spellcheck="false">{
+  "A": ["B", "C"],
+  "B": ["D", "E"],
+  "C": ["F"],
+  "D": [],
+  "E": ["F"],
+  "F": []
+}</textarea>
+      </div>
+
+      <div class="control-group">
+        <label for="startNode">Start Node</label>
+        <input type="text" id="startNode" value="A" placeholder="e.g., A">
+      </div>
+
+      <div class="actions">
+        <button onclick="runAlgo('dfs')" class="btn btn-primary">DFS</button>
+        <button onclick="runAlgo('bfs')" class="btn btn-secondary">BFS</button>
+        <button onclick="runAlgo('dijkstra')" class="btn btn-accent">Dijkstra</button>
+      </div>
+
+      <div id="status" class="status-box">Ready</div>
+    </aside>
+
+    <!-- Main Visualization Area -->
+    <main class="main-content">
+      <div class="viz-container glass-panel">
+        <svg id="viz-svg"></svg>
+        
+        <div class="legend">
+          <span class="bad">● Current</span>
+          <span class="visited">● Visited</span>
+          <span class="queue">● Queue</span>
+          <span class="default">● Pending</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
